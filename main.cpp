@@ -22,6 +22,7 @@ uint32_t float_to_hex(float f) {
     return result;
 }
 
+// Show that inf - inf gets different (bitwise) results
 void example1_inf_subtraction() {
     float inf = uint32_to_float(POS_INF);
     float result = inf - inf;
@@ -31,6 +32,7 @@ void example1_inf_subtraction() {
               << float_to_hex(result) << std::endl;
 }
 
+// This is basically the same as example 1, but we do *addition* of pos inf with neg inf in all lanes.
 void example2_avx_inf_addition() {
     float inf = uint32_to_float(POS_INF);
     float neg_inf = uint32_to_float(NEG_INF);
