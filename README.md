@@ -1,7 +1,9 @@
 # x64 bitwise reproducibility
 
-This repository demonstrates x64 floating-point instructions which do not have
+This repository **does not** demonstrate x64 floating-point instructions which do not have
 bitwise identical results across different CPUs.
+
+(this was the author being dumb, and compiling with -O2. Fixing this now...)
 
 # Examples
 
