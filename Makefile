@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -Wall -Wextra -O2 -msse3
+CXXFLAGS = -Wall -Wextra -O0 -msse3
 TARGET = main
 
 all: $(TARGET)
