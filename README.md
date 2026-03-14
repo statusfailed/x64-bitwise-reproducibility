@@ -8,11 +8,13 @@ CPUs/toolchains.
 
 Find an instruction/input combination that is likely to produce bitwise differences on different platforms.
 
-This project uses SSE4.1 `DPPS` (`_mm_dp_ps`) with carefully chosen NaN inputs to trigger those differences.
+This project uses AVX `VDPPS` via `_mm256_dp_ps` with carefully chosen NaN inputs to trigger those differences.
+
+`VDPPS` is the VEX-encoded AVX form of the dot-product instruction. In the 256-bit form, it computes two independent 128-bit dot products, one in each half of the `ymm` register. This repro reports the low 32-bit result from lane 0.
 
 ## Why this can differ bitwise
 
-`DPPS` computes a dot product from lane-wise multiplies and adds. If any participating lane is NaN, the final lane-0 result is NaN.
+`VDPPS` computes dot products from lane-wise multiplies and adds. If any participating lane is NaN, the corresponding result lane becomes NaN.
 
 For IEEE-754 NaNs, the standard allows implementation latitude:
 
@@ -61,8 +63,8 @@ Expected:
 Both binaries print:
 
 ```text
-bits_of_dpps(a, b) = 0xXXXXXXXX
+bits_of_vdpps(a, b) = 0xXXXXXXXX
 ```
 
-`0xXXXXXXXX` is the raw 32-bit pattern of lane 0 after `DPPS`.  
+`0xXXXXXXXX` is the raw 32-bit pattern of lane 0 after `VDPPS`.
 Run on different platforms/CPUs and compare this hex value to detect bitwise differences.

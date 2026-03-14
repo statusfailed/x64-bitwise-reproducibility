@@ -1,6 +1,6 @@
 CC = gcc
-CFLAGS = -O0 -msse -msse2 -msse3 -msse4.1 -Wall
-STATIC_CFLAGS = -O0 -msse -msse2 -msse3 -msse4.1 -Wall -ffreestanding -fno-stack-protector -fno-pie -mstackrealign -nostdlib -nostartfiles -nodefaultlibs
+CFLAGS = -O0 -mavx -Wall
+STATIC_CFLAGS = -O0 -mavx -Wall -ffreestanding -fno-stack-protector -fno-pie -mstackrealign -nostdlib -nostartfiles -nodefaultlibs
 STATIC_LDFLAGS = -static -no-pie
 TARGET = main
 STATIC_TARGET = main.static
