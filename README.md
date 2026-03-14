@@ -26,6 +26,8 @@ So two compliant implementations can both return NaN, but with different payload
 
 - `main.c`: normal dynamically linked test program
 - `static.c`: fully static, libc-free test program (`_start` + Linux syscalls)
+- `VDPBF16PS.c`: dynamically linked BF16 dot-product repro
+- `VDPBF16PS-static.c`: fully static BF16 dot-product repro
 - `Makefile`: builds both variants
 
 ## Build and run
@@ -42,6 +44,20 @@ Static version:
 ```sh
 make static
 ./main.static
+```
+
+BF16 version:
+
+```sh
+make vdpbf16ps
+./VDPBF16PS
+```
+
+BF16 static version:
+
+```sh
+make vdpbf16ps-static
+./VDPBF16PS.static
 ```
 
 Inspect linkage:
